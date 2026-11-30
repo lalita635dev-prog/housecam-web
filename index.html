@@ -20,7 +20,7 @@
       <span>house<span>cam</span><small>SMART MONITORING</small></span>
     </a>
     <nav aria-label="Navegación principal">
-      <a href="#funciones">Funciones</a><a href="#como-funciona">Cómo funciona</a><a href="#tecnologia">Tecnología</a>
+      <a href="#funciones">Funciones</a><a href="#como-funciona">Cómo funciona</a><a href="#tecnologia">Tecnología</a><a href="#solicitar">Solicitar</a>
     </nav>
     <a class="nav-status" href="#footer"><i></i> Proyecto activo</a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -83,10 +83,36 @@
 
     <section class="tech section-wrap" id="tecnologia"><div class="section-kicker reveal"><span>03</span> / BAJO EL CAPÓ</div><div class="tech-grid"><div class="tech-copy reveal"><h2>Tecnología que<br><em>trabaja en segundo plano.</em></h2><p>Una arquitectura web construida con herramientas probadas, pensada para conectar dispositivos y administrar el acceso de forma ordenada.</p><div class="tech-note"><span>✳</span><p>La autorización se valida también en el backend: la interfaz no es la única barrera de acceso.</p></div></div><div class="tech-stack reveal"><div class="stack-heading"><span>STACK / HOUSECAM</span><span>V 7.2.0</span></div><div class="stack-row"><b>01</b><span>Frontend</span><strong>HTML · CSS · JavaScript</strong></div><div class="stack-row"><b>02</b><span>Backend</span><strong>Node.js · Express · WebSocket</strong></div><div class="stack-row"><b>03</b><span>Video</span><strong>WebRTC</strong></div><div class="stack-row"><b>04</b><span>Autenticación</span><strong>Supabase Auth</strong></div><div class="stack-row"><b>05</b><span>Datos</span><strong>PostgreSQL · Supabase</strong></div><div class="stack-row"><b>06</b><span>Experiencia</span><strong>PWA · Service Worker</strong></div><div class="stack-foot"><span class="stack-pulse"></span> SISTEMA EN EVOLUCIÓN CONTINUA</div></div></div></section>
 
+    <section class="request-section" id="solicitar">
+      <div class="section-wrap request-layout">
+        <div class="request-copy reveal">
+          <div class="section-kicker"><span>04</span> / CONTACTO</div>
+          <h2>¿Querés llevar<br><em>HouseCam</em> a tu espacio?</h2>
+          <p>Contame qué necesitás y por qué te interesa HouseCam. Podés solicitar información, consultar por el acceso o acercar una propuesta.</p>
+          <div class="request-points"><div><i>01</i><span>Completás tus datos y tu consulta.</span></div><div><i>02</i><span>Recibo tu solicitud directamente.</span></div><div><i>03</i><span>Te contacto por correo para conversar.</span></div></div>
+          <div class="request-aside-note"><span class="status-led"></span> FORMULARIO DE CONTACTO · HOUSECAM</div>
+        </div>
+        <form class="request-form reveal" id="request-form">
+          <div class="form-heading"><div><small>HOUSECAM / CONTACT</small><h3>Enviar una solicitud</h3></div><span>HC / 04</span></div>
+          <div class="form-grid">
+            <div class="field"><label for="request-name">Nombre *</label><input id="request-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Tu nombre" required></div>
+            <div class="field"><label for="request-email">Correo electrónico *</label><input id="request-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="nombre@correo.com" required></div>
+            <div class="field full"><label for="request-type">Motivo de contacto *</label><select id="request-type" name="requestType" required><option value="" selected disabled>Seleccioná una opción</option><option value="Quiero solicitar HouseCam">Quiero solicitar HouseCam</option><option value="Quiero más información">Quiero más información</option><option value="Consulta técnica o funcional">Consulta técnica o funcional</option><option value="Propuesta de colaboración">Propuesta de colaboración</option></select></div>
+            <div class="field full"><label for="request-message">Contame un poco más <span>(opcional)</span></label><textarea id="request-message" name="message" maxlength="1500" rows="5" placeholder="¿Qué uso tenés en mente? ¿Cuántas cámaras o dispositivos necesitás?"></textarea></div>
+          </div>
+          <div class="hp-field" aria-hidden="true"><label for="request-website">No completar este campo</label><input id="request-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="formStartedAt" id="form-started-at">
+          <div class="submit-row"><button class="button button-primary submit-button" type="submit">Enviar solicitud <span>↗</span></button><div class="form-status" id="form-status" role="status" aria-live="polite"></div></div>
+          <p class="privacy-hint">Tus datos se utilizarán únicamente para responder esta consulta.</p>
+        </form>
+      </div>
+    </section>
+
     <section class="closing"><div class="closing-grid"></div><div class="closing-content reveal"><div class="closing-mark">H<span>.</span></div><div class="eyebrow">HOUSECAM / MONITOREO DOMÉSTICO</div><h2>Más cerca de lo<br>que <em>te importa.</em></h2><p>Una herramienta creada para transformar dispositivos cotidianos en una experiencia de monitoreo conectada.</p><a href="#inicio" class="button button-outline">Volver al inicio <span>↑</span></a></div><div class="closing-coordinates">31°32' S&nbsp;&nbsp; 68°32' O <span>BUILT WITH PURPOSE</span></div></section>
   </main>
 
   <footer id="footer"><div class="footer-main"><a class="brand footer-brand" href="#inicio"><img src="assets/housecam-logo.png" alt="" class="brand-mark"><span>house<span>cam</span><small>SMART MONITORING</small></span></a><p>Monitoreo doméstico, simple y conectado.</p><div class="footer-links"><a href="https://lalita.dev.ar/" target="_blank" rel="noopener noreferrer">👥 Comunidad <span>↗</span></a><a href="https://mlperalta.dev.ar/colabora/" target="_blank" rel="noopener noreferrer">🤝 Colaboraciones <span>↗</span></a></div></div><div class="footer-bottom"><span>© <span id="year"></span> HOUSECAM. TODOS LOS DERECHOS RESERVADOS.</span><span>Creado por <a href="https://mlperalta.dev.ar/" target="_blank" rel="noopener noreferrer">Lalita635</a></span><a href="#inicio" class="back-top">VOLVER ARRIBA ↑</a></div></footer>
   <script src="script.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>
