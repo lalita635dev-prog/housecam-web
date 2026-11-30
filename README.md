@@ -1,84 +1,154 @@
-# HouseCam Web — sitio público y formulario de solicitudes
+# 📹 HouseCam
 
-Sitio estático independiente del repositorio privado de HouseCam. Incluye un formulario que envía solicitudes a Telegram mediante un Cloudflare Worker. No requiere Node.js ni dependencias para publicar el sitio.
+### Tu espacio, siempre a la vista.
 
-## Contenido
+**HouseCam** es un sistema de videovigilancia que permite transformar teléfonos móviles, tablets y webcams en cámaras de monitoreo, utilizando transmisión de video en tiempo real.
 
-- `index.html`: página y formulario.
-- `styles.css`: estilos, responsive y ajustes de legibilidad.
-- `script.js`: menú, animaciones y año del footer.
-- `contact.js`: envío del formulario al Worker.
-- `assets/housecam-logo.png`: logo.
-- `worker/`: código independiente para Cloudflare Workers.
+La plataforma centraliza la administración de dispositivos y usuarios, ofreciendo acceso controlado a las cámaras mediante permisos individuales.
 
-## Probar localmente
+Su objetivo es brindar una solución de monitoreo flexible, accesible y adaptable a diferentes necesidades, aprovechando los dispositivos que ya tenemos.
 
-Abrí `index.html` directamente o ejecutá `python -m http.server 8000` en esta carpeta y visitá `http://localhost:8000`.
+---
 
-## Configurar el bot de Telegram
+## ✨ Características principales
 
-1. Abrí Telegram y entrá a **@BotFather**.
-2. Creá un bot con `/newbot` (si todavía no lo hiciste) y guardá el token que te entrega.
-3. Abrí una conversación con el bot nuevo y enviá `/start`.
-4. Para obtener tu `chat_id`, abrí en el navegador `https://api.telegram.org/bot<TU_TOKEN>/getUpdates` (reemplazá el texto entre <> por el token; no compartas esa URL). Buscá `message` → `chat` → `id`.
-5. Si `result` aparece vacío, mandale otro mensaje al bot y consultá de nuevo.
+- 📡 **Video en tiempo real:** transmisión de video mediante tecnología WebRTC.
+- 📱 **Múltiples dispositivos:** utiliza teléfonos, tablets y webcams como cámaras de vigilancia.
+- 👁️ **Monitoreo remoto:** accede a las cámaras autorizadas desde dispositivos visualizadores.
+- 🖥️ **Panel de administración:** administra cámaras, usuarios y permisos desde un único lugar.
+- 🔐 **Acceso controlado:** cada visualizador puede acceder únicamente a las cámaras que tiene autorizadas.
+- 🎯 **Detección de movimiento:** identifica movimientos en las transmisiones y genera alertas.
+- 🔔 **Notificaciones:** permite habilitar notificaciones del navegador para recibir alertas.
+- 🔄 **Vistas previas:** consulta las cámaras disponibles directamente desde el panel de monitoreo.
+- 📲 **Aplicación instalable:** funciona como Progressive Web App (PWA), permitiendo instalarla en dispositivos compatibles.
 
-**No guardes el token en archivos del sitio ni lo subas a GitHub.**
+---
 
-## Crear un Worker nuevo en Cloudflare (recomendado: panel web)
+## 👥 Roles de acceso
 
-1. Ingresá a [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. En el menú, abrí **Workers & Pages**.
-3. Elegí **Create application** → **Create Worker** (el texto puede variar) y creá uno llamado `housecam-requests`.
-4. Una vez creado, abrí **Edit code**.
-5. Reemplazá el código de ejemplo por el contenido completo de `worker/src/index.js` y guardá con **Deploy**.
-6. En el Worker, abrí **Settings** → **Variables and Secrets** (o **Variables**).
-7. Agregá estas variables como *Secrets*:
-   - `TELEGRAM_BOT_TOKEN`: token del bot nuevo.
-   - `TELEGRAM_CHAT_ID`: tu chat ID.
-8. Agregá `ALLOWED_ORIGIN` como variable de texto. Debe ser el origen público exacto del sitio, por ejemplo `https://TU-USUARIO.github.io`. No agregues barra final ni `/housecam-web/`. Si usás dominio propio, colocá `https://tudominio.com`.
-9. Guardá los cambios y volvé a desplegar si Cloudflare lo solicita.
-10. Copiá la URL pública del Worker, por ejemplo `https://housecam-requests.TU-CUENTA.workers.dev`.
+HouseCam organiza el funcionamiento de la plataforma mediante tres tipos de acceso:
 
-### Alternativa con Wrangler
+### 🛠️ Administrador
 
-Desde una terminal, dentro de `worker/`:
+Tiene el control general de la plataforma.
 
-```bash
-npm install -g wrangler
-npx wrangler login
-```
+- Crear, configurar y eliminar cámaras.
+- Crear y administrar cuentas de visualizadores.
+- Habilitar y deshabilitar dispositivos y usuarios.
+- Asignar permisos individuales de acceso a las cámaras.
+- Consultar el estado de conexión de los dispositivos.
+- Gestionar la configuración de las cámaras.
 
-Editá `worker/wrangler.toml` y reemplazá `ALLOWED_ORIGIN` por el origen del sitio, sin barra final. Después ejecutá:
+### 👁️ Visualizador
 
-```bash
-npx wrangler secret put TELEGRAM_BOT_TOKEN
-npx wrangler secret put TELEGRAM_CHAT_ID
-npx wrangler deploy
-```
+Permite consultar las transmisiones de las cámaras autorizadas.
 
-Wrangler pedirá los secretos de forma interactiva. No los escribas en `wrangler.toml`.
+- Visualizar cámaras en tiempo real.
+- Consultar vistas previas.
+- Acceder únicamente a los dispositivos habilitados para su cuenta.
+- Recibir alertas de movimiento.
+- Habilitar notificaciones del navegador.
 
-## Conectar el formulario
+### 📷 Dispositivo cámara
 
-1. Abrí `contact.js`.
-2. Reemplazá `https://REEMPLAZAR-POR-TU-WORKER.workers.dev` en `API_ENDPOINT` por la URL real del Worker.
-3. Guardá y subí `contact.js` actualizado al repositorio público.
-4. En GitHub, abrí el sitio publicado y probá enviar una solicitud real.
-5. Confirmá que el mensaje llegue al chat de Telegram. También comprobá que una solicitud inválida no se acepte.
+Es un dispositivo independiente que funciona como fuente de video.
 
-## Publicar en GitHub Pages
+- Iniciar sesión mediante nombre y contraseña.
+- Transmitir video en tiempo real.
+- Utilizar la cámara de teléfonos, tablets o webcams compatibles.
+- Aplicar la configuración administrada desde el panel correspondiente.
 
-1. Creá un repositorio público independiente, por ejemplo `housecam-web`.
-2. Subí el contenido de esta carpeta a la raíz del repositorio (incluida la carpeta `worker`, aunque no es servida como backend por Pages).
-3. En **Settings → Pages**, elegí **Deploy from a branch**, rama `main`, carpeta `/(root)`.
-4. Esperá la publicación y anotá el origen exacto de la URL. Para un repositorio de proyecto, la URL visible puede incluir `/housecam-web/`, pero el origen CORS sigue siendo solo `https://TU-USUARIO.github.io`.
-5. Verificá que `ALLOWED_ORIGIN` coincida exactamente con ese origen.
+---
 
-## Seguridad y alcance
+## ⚙️ ¿Cómo funciona?
 
-- El token del bot y el chat ID permanecen como Secrets en Cloudflare; nunca llegan al navegador.
-- El Worker valida origen, método, tipo de contenido, tamaño aproximado, campos, correo, motivo, longitudes y un campo señuelo anti-bots.
-- Se aplica un tiempo mínimo de llenado como mitigación básica de spam. No es una protección avanzada ni reemplaza Cloudflare Turnstile o rate limiting.
-- Las solicitudes no se guardan en una base de datos: se reenvían a Telegram.
-- Mientras `API_ENDPOINT` conserve el valor de ejemplo, el formulario mostrará que todavía no está conectado.
+HouseCam utiliza una arquitectura cliente-servidor que permite conectar dispositivos cámara con usuarios visualizadores de forma controlada.
+
+1. **Administración:** se crean las cámaras y las cuentas de visualizadores.
+2. **Configuración:** se asignan permisos para determinar qué cámaras puede consultar cada usuario.
+3. **Conexión:** los dispositivos cámara inician sesión y establecen sus conexiones.
+4. **Transmisión:** WebRTC permite enviar video en tiempo real.
+5. **Monitoreo:** los visualizadores acceden a las cámaras autorizadas y pueden consultar sus vistas previas.
+
+---
+
+## 🧩 Tecnologías utilizadas
+
+| Tecnología | Función |
+|---|---|
+| Node.js | Entorno de ejecución del backend |
+| Express | Servidor HTTP y API |
+| WebSocket | Comunicación y señalización |
+| WebRTC | Transmisión de video en tiempo real |
+| Supabase Auth | Autenticación de usuarios |
+| PostgreSQL | Almacenamiento de información |
+| bcryptjs | Protección de contraseñas de cámaras |
+| HMAC | Firma de tokens de dispositivos |
+| HTML5 / CSS3 | Interfaz de usuario |
+| JavaScript Vanilla | Lógica del frontend |
+| Canvas API | Detección de movimiento |
+| PWA | Instalación y experiencia de aplicación |
+
+---
+
+## 🔐 Seguridad y permisos
+
+La seguridad es una parte fundamental de HouseCam.
+
+La plataforma incorpora:
+
+- Autenticación de usuarios mediante Supabase Auth.
+- Gestión de roles y estados desde el backend.
+- Validación de permisos antes de permitir el acceso a las cámaras.
+- Contraseñas de dispositivos protegidas mediante hash bcrypt.
+- Tokens de cámara firmados mediante HMAC.
+- Validación de identidad y permisos en las conexiones WebSocket.
+- Protección de las rutas administrativas.
+- Separación entre credenciales públicas y secretos del servidor.
+
+El registro público de cuentas no está habilitado. Los usuarios y dispositivos son administrados desde el panel correspondiente.
+
+---
+
+## 📲 Una plataforma adaptable
+
+HouseCam está desarrollado como una aplicación web progresiva (PWA), lo que permite utilizarlo desde distintos dispositivos y ofrecer una experiencia similar a una aplicación instalada.
+
+Su interfaz se adapta a celulares, tablets y computadoras, facilitando tanto la configuración como el monitoreo.
+
+---
+
+## 🚀 Estado del proyecto
+
+**Versión actual: 7.2.0**
+
+HouseCam cuenta con una arquitectura de administración centralizada, autenticación, permisos individuales, transmisión WebRTC y monitoreo de múltiples dispositivos.
+
+El desarrollo continúa enfocado en mejorar la estabilidad de las conexiones, optimizar los recursos y ampliar las posibilidades de monitoreo.
+
+---
+
+## 🌐 Conocé HouseCam
+
+¿Te interesa implementar HouseCam?
+
+Podés conocer más sobre el proyecto y solicitar información o acceso desde su sitio web: [Housecam-Web](https://lalita635dev-prog.github.io/housecam-web/)
+
+---
+
+## 🤝 Comunidad y colaboraciones
+
+Los proyectos independientes crecen gracias a las personas que comparten ideas, conocimientos y ganas de construir.
+
+- 👥 **Comunidad:** [lalita.dev.ar](https://lalita.dev.ar/)
+- 🤝 **Colaboraciones:** [mlperalta.dev.ar/colabora](https://mlperalta.dev.ar/colabora/)
+
+---
+
+## 👨‍💻 Créditos
+
+**HouseCam** fue creado por **Lalita635**.
+
+🌐 Sitio web: [mlperalta.dev.ar](https://mlperalta.dev.ar/)
+
+© Lalita635 — HouseCam. Todos los derechos reservados.
